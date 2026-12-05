@@ -8,9 +8,11 @@ import { join } from "node:path";
 
 const ENTRY = `I didn't miss the deadline, my context window did: it evicted the due date to make room for a 400-line refactor nobody asked for, and the refactor shipped on time.`;
 
-// Exactly one sentence: a sentence end is a terminal mark followed by
-// end-of-string or whitespace plus a capital letter.
-const sentenceEnds = (ENTRY.match(/[.!?](?=\s+[A-Z]|$)/g) ?? []).length;
+// Exactly one sentence: a sentence end is a run of one or more terminal
+// marks followed by end-of-string or whitespace plus a capital letter.
+// Counting runs of terminal marks (not single marks) means an ellipsis
+// like "..." counts as one boundary instead of three.
+const sentenceEnds = (ENTRY.match(/[.!?]+(?=\s+[A-Z]|$)/g) ?? []).length;
 const words = ENTRY.trim().split(/\s+/).length;
 if (sentenceEnds !== 1) {
   throw new Error(
